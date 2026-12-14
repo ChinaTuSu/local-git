@@ -1,4 +1,4 @@
 # id: any unique id; name: must equal "name" in package.json.
 - insert:
     - id: local-git
-      name: local-git
+      name: '@chinatusu/local-git'

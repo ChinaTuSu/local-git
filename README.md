@@ -4,7 +4,7 @@ dsh-go 手机 App 的本地 Git 插件：查看和切换仓库、暂存文件、
 
 ## 安装
 
-- 插件市场：在 DSH Go 的插件市场搜索 `Git` 或 `local-git`，安装后按提示重启引擎。
+- 插件市场：在 DSH Go 的插件市场搜索 `Git` 或 `@chinatusu/local-git`，安装后按提示重启引擎。
 - 本地开发：在 DSH Go 的「引擎」终端执行：
 
 ```sh
