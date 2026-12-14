@@ -2,6 +2,17 @@
 
 dsh-go 手机 App 的本地 Git 插件：查看和切换仓库、暂存文件、提交、管理分支、查看提交记录，并可用 DSH 默认模型帮写提交说明。
 
+## 安装
+
+- 插件市场：在 DSH Go 的插件市场搜索 `Git` 或 `local-git`，安装后按提示重启引擎。
+- 本地开发：在 DSH Go 的「引擎」终端执行：
+
+```sh
+dsh plugin --profile web add "/sdcard/DSH Go/local-git"
+```
+
+修改 `lib/` 里的代码后，在 App 的「引擎」页重启一次引擎。
+
 ## 使用
 
 1. 打开 dsh-go，在输入框「+」里点 **Git**，或到「全部功能 / 插件」里点 **Git**。
@@ -13,16 +24,6 @@ dsh-go 手机 App 的本地 Git 插件：查看和切换仓库、暂存文件、
 
 AI 帮写只读取当前**已暂存**的改动，调用 DSH 的默认模型，会消耗一次模型额度，生成后不会自动提交。
 
-## 安装
-
-插件目录通过链接接入 DSH 的 `web` profile，安装命令：
-
-```sh
-dsh plugin --profile web add "/sdcard/DSH Go/local-git"
-```
-
-修改 `lib/` 里的代码后，在 App 的「引擎」页重启一次引擎。
-
 ## 开发与测试
 
 ```sh
@@ -31,3 +32,7 @@ node ~/.dsh/skills/dsh-go-plugin/kit/bin/check.mjs . --load --lang zh --budget p
 ```
 
 需要本机有 `git`，Node 22+。
+
+## 许可
+
+MIT，见 [LICENSE](./LICENSE)。
