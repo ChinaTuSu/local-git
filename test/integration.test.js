@@ -73,6 +73,20 @@ test('panel actions add a repository, stage a selected file, use AI and commit',
   const first = await waitFor(() => feed.data?.repo === repo && feed.data)
   assert.equal(first.counts.untracked, 1)
   assert.equal(first.form.authorName, 'Test User')
+  assert.equal(first.remoteList[0].title, '还没有配置远程仓库')
+
+  const savedRemote = await host.invoke('git', {
+    action: 'saveRemote',
+    value: { values: { 'data.form.remoteName': 'origin', 'data.form.remoteUrl': 'https://example.com/demo.git' } },
+  })
+  assert.equal((await savedRemote.settled).t, 'done')
+  await waitFor(() => feed.data?.remoteList?.[0]?.title === 'origin')
+  const firstRemove = await host.invoke('git', { action: 'removeRemote', value: {} })
+  assert.equal(firstRemove.effects.some((effect) => effect.type === 'toast'), true)
+  const secondRemove = await host.invoke('git', { action: 'removeRemote', value: {} })
+  assert.ok(secondRemove.pending)
+  assert.equal((await secondRemove.settled).t, 'done')
+  await waitFor(() => feed.data?.remoteList?.[0]?.title === '还没有配置远程仓库')
 
   await host.invoke('git', { action: 'toggleSelect', value: { path: 'a.txt' } })
   await waitFor(() => feed.data?.counts.untracked === 1 && /1/.test(feed.data.stageSelectedLabel))

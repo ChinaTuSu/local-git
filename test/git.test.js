@@ -119,3 +119,34 @@ test('identity can be read and set in the repository config', async () => {
 
   fs.rmSync(repo, { recursive: true, force: true })
 })
+
+test('remotes can be added, updated and removed', async () => {
+  const repo = makeRepo()
+  let remotes = await git.readRemotes(repo)
+  assert.deepEqual(remotes, [])
+
+  const added = await git.saveRemote(repo, 'origin', 'https://example.com/demo.git')
+  assert.equal(added.created, true)
+  remotes = await git.readRemotes(repo)
+  assert.equal(remotes.length, 1)
+  assert.equal(remotes[0].name, 'origin')
+  assert.equal(remotes[0].url, 'https://example.com/demo.git')
+
+  const updated = await git.saveRemote(repo, 'origin', 'git@example.com:demo.git')
+  assert.equal(updated.created, false)
+  assert.equal(updated.changed, true)
+  remotes = await git.readRemotes(repo)
+  assert.equal(remotes[0].url, 'git@example.com:demo.git')
+
+  const unchanged = await git.saveRemote(repo, 'origin', 'git@example.com:demo.git')
+  assert.equal(unchanged.changed, false)
+
+  await assert.rejects(() => git.saveRemote(repo, 'bad name', 'https://example.com/a.git'), /远程名称/)
+  await assert.rejects(() => git.saveRemote(repo, 'origin', '  '), /远程地址不能为空/)
+
+  await git.removeRemote(repo, 'origin')
+  assert.deepEqual(await git.readRemotes(repo), [])
+  await assert.rejects(() => git.removeRemote(repo, 'origin'), /没有这个远程仓库/)
+
+  fs.rmSync(repo, { recursive: true, force: true })
+})
