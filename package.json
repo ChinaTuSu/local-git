@@ -1,7 +1,7 @@
 {
   "name": "@chinatusu/local-git",
-  "version": "0.1.0",
-  "description": "A local Git panel plugin for DSH Go with staging, commits, branches, history, remote settings and AI-written commit messages.",
+  "version": "0.1.1",
+  "description": "DSH Go 本地 Git 插件：查看状态、暂存与提交、分支管理、提交记录、远程仓库配置，并支持 AI 帮写提交说明。",
   "license": "MIT",
   "type": "module",
   "main": "lib/index.js",
